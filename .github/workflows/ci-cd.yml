@@ -42,7 +42,7 @@ jobs:
       NEXTAUTH_URL: http://localhost:3000
       NEXT_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc # mesma versão do Dockerfile e do desenvolvimento local
@@ -78,7 +78,7 @@ jobs:
       run:
         working-directory: ia
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -101,7 +101,7 @@ jobs:
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # histórico completo: o Sonar usa o blame para o "new code"
       - uses: actions/download-artifact@v8
@@ -135,7 +135,7 @@ jobs:
           - nome: ia
             contexto: ./ia
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Nome da imagem (o GHCR exige minúsculas)
         id: img
         run: echo "nome=ghcr.io/${OWNER,,}/fredda-pizzaria-${{ matrix.nome }}" >> "$GITHUB_OUTPUT"
@@ -182,7 +182,7 @@ jobs:
       APP_URL: ${{ vars.APP_URL || 'https://pizzafredda.com.br' }}
       IMAGE_TAG: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Confere a configuração de produção
         run: |
@@ -240,7 +240,7 @@ jobs:
     permissions:
       contents: write # necessário para enviar ao repositório da Wiki
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Sincroniza docs/wiki com a Wiki do GitHub
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
